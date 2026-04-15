@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Registro Universidad</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<div class="left">
+    <h1>🎓 Universidad Digital</h1>
+    <p>Formamos profesionales en tecnología, diseño y salud. Inscríbete y construye tu futuro con nosotros.</p>
+    <img 
+</div>
+
+<div class="right">
+    <div class="form-container">
+        <h2>Formulario de Registro</h2>
+
+        <form id="formulario">
+<input type="text" name="nombre" placeholder="Nombre" required> <input type="text" name="apellido" placeholder="Apellido" required> <input type="tel" name="telefono" placeholder="Teléfono" required> <input type="email" name="correo" placeholder="Correo" required>
+<select name="carrera" required> <option value="">Selecciona una carrera</option> <option>Diseño Gráfico Digital</option> <option>Desarrollo Web</option> <option>Marketing Digital< /option> <option>programación</option> </select>
+<button type="submit">Enviar registro</button>
+</form>
+<p id="mensaje"></p> </div>
+</div>
+</div>
+
+<script>
+const scriptURL = "https://script.google.com/macros/s/AKfycbyntB9C_CtWrrCfEwxm7wchWIsuJlATOTywgNwh1mGDYEVCbU6EAQqAhd7y3yGMg8xKtw/exec";
+const form = document.getElementById("formulario");
+const mensaje = document.getElementById("mensaje");
+
+form.addEventListener("submit", e => {
+    e.preventDefault();
+
+    fetch(scriptURL, {
+        method: "POST",
+        body: new FormData(form)
+    })
+    .then(response => {
+        mensaje.innerHTML = "🟩 Registro enviado correctamente";
+        form.reset();
+    })
+    .catch(error => {
+        mensaje.innerHTML = "❌ Error al enviar";
+    });
+});
+</script>
+
+</body>
+</html>
